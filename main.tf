@@ -15,5 +15,12 @@ resource "aws_emrcontainers_virtual_cluster" "emrcontainers_virtual_clusters" {
     }
     type = each.value.container_provider.type
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 
